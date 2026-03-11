@@ -1,0 +1,490 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+     <link rel="stylesheet" href="{% static 'css/admin_adddept.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin_showitems.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Admin_additem.css' %}">
+    
+    <title>Admin Dashboard</title>
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            overflow:hidden;
+        }
+
+        /* ======= TOP HEADER ======= */
+        .topbar{
+            height:70px;
+            background:#3f5873;
+            color:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:0 25px;
+        }
+
+        .admin-info{
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+
+        .admin-img{
+            width:45px;
+            height:45px;
+            border-radius:50%;
+            object-fit:cover;
+            border:2px solid white;
+        }
+
+        .logout-btn{
+            color:#00bfff;
+            font-weight:bold;
+            text-decoration:none;
+        }
+
+        /* ======= MAIN LAYOUT ======= */
+        .container{
+            display:flex;
+            height:calc(100vh - 70px);
+        }
+
+        /* ======= SIDEBAR ======= */
+        .sidebar{
+            width:250px;
+            background:#4a637d;
+            padding-top:20px;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            padding:15px 20px;
+            text-decoration:none;
+            border-bottom:1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar a:hover{
+            background:#3b5168;
+        }
+
+        /* ======= CONTENT AREA ======= */
+        .content{
+            flex:1;
+            background:#e6e6e6;
+            padding:30px;
+            overflow:auto;
+        }
+
+        .content h2{
+            margin-bottom:10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <div class="topbar">
+        <div class="admin-info">
+            <img src="{% static data.image %}" alt="Admin" class="admin-img">
+            <h2>Welcome {{ data.name }}</h2>
+        </div>
+
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    </div>
+
+    <!-- ===== MAIN SECTION ===== -->
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <a href="{% url 'add_dep' %}">Add Department</a>
+            <a href="{% url 'show_dep' %}">Show Department</a>
+            <a href="{% url 'add_emp' %}">Add Employee</a>
+            <a href="{% url 'show_emp' %}">Show Employee</a>
+            <a href="{% url 'emp_all_query' %}">Employee Query</a>
+            <a href="#">Profile</a>
+            <a href="{% url 'add_item' %}">Add Item</a>
+            <a href="{% url 'show_items' %}">Show Item</a>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            {% comment %} <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> {% endcomment %}
+            {% comment %} <h2>Dashboard Content Area</h2>
+            <p>Yaha aapka form ya data show hoga.</p> {% endcomment %}
+            {% if messages %}
+               {% for message in messages %}
+               {{message}}
+               {% endfor %}
+            {% endif %}
+            {% if add_dep %}
+                        <div class="dept-container">
+
+                <div class="dept-card">
+
+                    <h2>Add Department</h2>
+
+                    <form action="{% url 'save_dep' %}" method="post">
+                        {% csrf_token %}
+
+                        <div class="input-box">
+                            <label>Department Name</label>
+                            <input type="text" name="dep_name" placeholder="Enter Department Name" required>
+                        </div>
+
+                        <div class="input-box">
+                            <label>Department Description</label>
+                            <textarea name="dep_desc" placeholder="Enter Description" required></textarea>
+                        </div>
+
+                        <div class="input-box">
+                            <label>Department Head</label>
+                            <input type="text" name="dep_head" placeholder="Enter Department Head Name" required>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Add Department</button>
+
+                    </form>
+
+                </div>
+
+            </div>
+            {% comment %} <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card shadow">
+                            <div class="card-header bg-primary text-white text-center">
+                                <h4>Add Department</h4>
+                            </div>
+                            <div class="card-body">
+                                <form action="{% url 'save_dep' %}" method="post">
+                                    {% csrf_token %}
+
+                                    <!-- Department Name -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Department Name</label>
+                                        <input type="text" name="dep_name" class="form-control" placeholder="Enter department name" required>
+                                    </div>
+
+                                    <!-- Department Description -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Department Description</label>
+                                        <textarea name="dep_desc" class="form-control" rows="3" placeholder="Enter description" required></textarea>
+                                    </div>
+
+                                    <!-- Department Head -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Department Head</label>
+                                        <input type="text" name="dep_head" class="form-control" placeholder="Enter department head name" required>
+                                    </div>
+
+                                    <!-- Submit Button -->
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-success">
+                                            Submit
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> {% endcomment %}
+
+            {% elif show_dep %}
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Dep Name</th>
+                            <th>Dep Desc</th>
+                            <th>Dep Head</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                       
+                        </tr>
+
+                    </thead>
+                    <tbody>
+                        {% for i in all_dept %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{i.Dep_name}}</td>
+                            <td>{{i.Dep_desc}}</td>
+                            <td>{{i.Dep_head}}</td>
+                            <td><a href="#"> <button type="submit">Edit</button></a></td>
+                            <td><a href="#"> <button type="submit">Delete</button></a></td>
+
+                       
+                        </tr>
+
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% elif add_emp %}
+                <form action="{% url 'save_emp' %}" method="post" enctype="multipart/form-data" class="p-4 border rounded shadow-sm bg-light">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Employee Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="Enter employee name">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Employee Contact</label>
+                        <input type="tel" name="contact" class="form-control" placeholder="Enter contact number">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Employee Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="Enter email address">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Employee Department</label>
+                        <select name="dept" class="form-select">
+                            <option value="">Select Department</option>
+                            {% for i in all_dept %}
+                            <option value="{{i.Dep_name}}">{{i.Dep_name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Employee Code</label>
+                        <input type="text" name="code" class="form-control" placeholder="Enter employee code">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Employee Image</label>
+                        <input type="file" name="image" class="form-control">
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            Add Employee
+                        </button>
+                    </div>
+                </form>      
+            {% elif show_emp %}
+                <table border="1">
+                <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Emp_Name</th>
+                    <th>Contact</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Emp_code</th>
+                    <th>Profile_image</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for i in all_dept %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.Name}}</td>
+                    <td>{{i.Contact}}</td>
+                    <td>{{i.Email}}</td>
+                    <td>{{i.Dept}}</td>
+                    <td>{{i.Code}}</td>
+                    <td>{{i.Image}}</td>
+                    <td><a href=""><button type="submit">Edit</button></a></td>
+                    <td><a href=""><button type="submit">Delete</button></a></td>
+                </tr>
+                {% endfor %}
+             </tbody>
+            </table>
+            {% elif emp_all_query %}
+        <div>
+            All Query
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Query</th>
+                        <th>Status</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                        <th>Reply</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in emp_all_query %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{i.Name}}</td>
+                        <td>{{i.Email}}</td>
+                        <td>{{i.Dept}}</td>
+                        <td>{{i.Query}}</td>
+                        <td>
+                            {% if i.Reply %}
+                              done
+                            {% else %}
+                               {{i.Status}}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if i.Reply %}
+                               Na
+                            {% else %}
+                               edit
+                            {% endif %}
+                        </td>
+                        <td>
+                           {% if i.Reply %}
+                               Na
+                            {% else %}
+                              delete
+                            {% endif %}
+
+                        </td>
+                        <!-- <td><a href="{% url 'reply' pk=i.id %}">Reply</a></td> -->
+                         <td>
+                            {% if i.Reply %}
+                            {{i.Reply}}
+                            {% else %}
+                            <a href="{% url 'reply' pk=i.id %}">Reply</a>
+                            {% endif %}
+                         </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+                {% if q_data %}
+                <form action="{% url 'a_reply' pk=q_data.id %}" method="post">
+                    {% csrf_token%}
+                    Name: <input type="text" name="name" value="{{q_data.Name}}" readonly>
+                    Email: <input type="email" name="email" value="{{q_data.Email}}" readonly>
+                    Department: <input type="text" name="dept" value="{{q_data.Dept}}" readonly>
+                    Query: <input type="text" name="query" value="{{q_data.Query}}" readonly>
+                    Reply: <input type="text" name="reply" value="{{q_data.Reply}}">
+                    <input type="submit" value="a_reply">
+                </form>
+                {% endif %}
+        </div>
+
+        {% elif add_item %}
+                 <div class="form-container">
+
+                    <h2 class="title">Add Item</h2>
+
+                    <form method="POST" enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label>Item Name</label>
+                            <input type="text" name="item_name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Item Description</label>
+                            <input type="text" name="item_desc">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Item Price</label>
+                            <input type="text" name="item_price">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Item Image</label>
+                            <input type="file" name="item_image">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Item Color</label>
+                            <input type="text" name="item_color">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Item Category</label>
+                            <input type="text" name="item_category">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Item Quantity</label>
+                            <input type="number" name="item_quantity">
+                        </div>
+
+                        <button type="submit" class="btn">Add Item</button>
+
+                    </form>
+
+                </div>
+        {% comment %} <h2>Add Item</h2>
+           <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label> Item Name</label>
+            <input type="text" name="item_name"><br><br>
+
+            <label>Item Description</label>
+            <input type="text" name="item_desc"><br><br>
+
+            <label>Item Price</label>
+            <input type="text" name="item_price"><br><br>
+
+            <label>Item Image</label>
+            <input type="file" name="item_image"><br><br>
+
+            <label>Item Color</label>
+            <input type="text" name="item_color"><br><br>
+
+            <label>Item Category</label>
+            <input type="text" name="item_category"><br><br>
+
+            <label>Item Quantity</label>
+            <input type="number" name="item_quantity"><br><br>
+
+            <button type="submit">Add Item</button>
+           </form> {% endcomment %}
+
+        {% elif show_items %}
+             <div class="product-container">
+
+                    {% for i in all_items %}
+                    <div class="product-card">
+
+                        <img src="{{ i.item_image.url }}" class="product-img">
+
+                        <h3 class="product-title">{{ i.item_name }}</h3>
+
+                        <p class="product-desc">{{ i.item_desc }}</p>
+
+                        <h4 class="product-price">₹ {{ i.item_price }}</h4>
+
+                        <button class="buy-btn">Pay Now</button>
+
+                    </div>
+                    {% endfor %}
+
+                    </div>
+
+{% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

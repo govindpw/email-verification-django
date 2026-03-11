@@ -1,0 +1,70 @@
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    background:#eef1f7;
+}
+
+.dept-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.dept-card{
+    background:white;
+    width:420px;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.dept-card h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.input-box{
+    margin-bottom:15px;
+}
+
+.input-box label{
+    display:block;
+    font-weight:600;
+    margin-bottom:5px;
+}
+
+.input-box input,
+.input-box textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.input-box textarea{
+    height:80px;
+}
+
+.input-box input:focus,
+.input-box textarea:focus{
+    border-color:#4CAF50;
+    outline:none;
+}
+
+.submit-btn{
+    width:100%;
+    padding:12px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#218838;
+}
