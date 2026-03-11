@@ -1,0 +1,8 @@
+<form action="{% url 'enteremail' %}" method="POST">
+    {% csrf_token %}
+    <label>Email</label><br>
+    <input type="text" name="email"><br><br>
+    <h1 style="color: red;">{{msg}}</h1>
+
+    <input type="submit" value="enteremail">
+</form>
